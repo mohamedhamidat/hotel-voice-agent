@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Voice Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Hotel Voice Assistant</h1>
+
+        <label for="hotel">Select a hotel</label>
+        <select id="hotel">
+            <option value="hotel_001">Grand Hotel London</option>
+            <option value="hotel_002">City Hotel Manchester</option>
+            <option value="hotel_003">Boutique Hotel Edinburgh</option>
+        </select>
+
+        <button id="call-button">Call</button>
+        <p id="status"></p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
