@@ -1,0 +1,23 @@
+[project]
+name = "hotel-mcp"
+version = "0.1.0"
+description = "Hotel MCP tools and providers"
+requires-python = ">=3.12"
+dependencies = [
+   "mcp[cli]>=1.0.0,<2.0.0",
+]
+
+[project.scripts]
+hotel-mcp = "server:main"
+
+[tool.setuptools]
+py-modules = ["server"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv]
+package = true

@@ -1,0 +1,8 @@
+hotel-booking/
+├── frontend/
+├── hotel-api/
+├── hotel-agent/
+├── hotel-mcp/
+├── .env.example
+├── .gitignore
+└── README.md

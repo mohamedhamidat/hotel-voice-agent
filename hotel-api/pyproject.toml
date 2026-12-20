@@ -1,0 +1,25 @@
+[project]
+name = "hotel-api"
+version = "0.1.0"
+description = "Hotel API for the Hotel AI project"
+authors = [
+    { name = "Hotel AI Team" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "python-dotenv>=1.0.0",
+    "livekit-api>=0.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
