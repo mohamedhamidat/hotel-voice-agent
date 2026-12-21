@@ -1,22 +1,86 @@
-# Hotel Booking Platform
+# Hotel Voice Agent
 
-This is a monorepo for an AI-powered, multi-tenant hotel booking platform with voice conversations.
+An AI-powered hotel receptionist that allows guests to interact with hotels through natural voice conversations.
 
-## Components
-
-- `frontend`: Hotel booking interface and voice interaction
-- `hotel-api`: FastAPI, guest authentication, session creation and LiveKit dispatch
-- `hotel-agent`: LiveKit voice agent, conversation handling and MCP client
-- `hotel-mcp`: Hotel tools, provider abstraction and hotel operations
+Guests can ask questions about hotel facilities and policies, check room availability, and make reservations.
 
 ## Architecture
 
-The platform consists of independent components that can be run separately:
+```text
+                  Guest
+                    |
+                    v
+              Web Frontend
+                    |
+                    v
+               Hotel API
+                    |
+                    v
+               LiveKit
+                    |
+                    v
+              Voice Agent
+                    |
+                    v
+                Hotel MCP
+                    |
+                    v
+              Hotel Provider
+```
 
-1. **frontend** - React application for user interface
-2. **hotel-api** - FastAPI backend service
-3. **hotel-agent** - LiveKit voice agent implementation
-4. **hotel-mcp** - Hotel tools and provider abstraction layer
+## Project Structure
 
-Each component maintains its own dependencies and configuration.
+```text
+hotel-voice-agent/
+├── frontend/       # Guest web interface
+├── hotel-api/      # Backend API and session management
+├── hotel-agent/    # LiveKit voice agent
+├── hotel-mcp/      # Hotel MCP tools and providers
+└── README.md
+```
 
+## Technology
+
+- Python and FastAPI
+- LiveKit Agents
+- Model Context Protocol (MCP)
+- HTML, CSS and JavaScript
+- uv for Python dependency management
+
+## Development
+
+Each component runs independently.
+
+### Hotel MCP
+
+```bash
+cd hotel-mcp
+uv sync
+uv run hotel-mcp
+```
+
+### Hotel API
+
+```bash
+cd hotel-api
+uv sync
+uv run uvicorn hotel_api.main:app --reload --port 8001
+```
+
+### Hotel Agent
+
+```bash
+cd hotel-agent
+uv sync
+uv run python src/agent.py dev
+```
+
+### Frontend
+
+Serve the `frontend/` directory using a local HTTP server.
+
+## MVP
+
+The initial implementation uses an in-memory mock hotel provider.
+
+The architecture is designed to support integration with real hotel Property Management Systems (PMS) in the future.
