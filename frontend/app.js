@@ -1,7 +1,6 @@
 
 const hotelSelect = document.getElementById("hotel");
 const callButton = document.getElementById("call-button");
-const status = document.getElementById("status");
 
 let room = null;
 
@@ -12,7 +11,6 @@ callButton.addEventListener("click", async () => {
         room = null;
 
         callButton.textContent = "Call";
-        status.textContent = "Disconnected";
         return;
     }
 
@@ -20,7 +18,6 @@ callButton.addEventListener("click", async () => {
 
     callButton.disabled = true;
     callButton.textContent = "Connecting...";
-    status.textContent = "Creating session...";
 
     try {
         // Create hotel session
@@ -44,20 +41,19 @@ callButton.addEventListener("click", async () => {
                 room = null;
                 callButton.textContent = "Call";
                 callButton.disabled = false;
-                status.textContent = "Disconnected";
             }
         );
 
         room.on(
-    LivekitClient.RoomEvent.TrackSubscribed,
-    (track, publication, participant) => {
-        if (track.kind === "audio") {
-            const audioElement = track.attach();
-            audioElement.autoplay = true;
-            document.body.appendChild(audioElement);
-        }
-    }
-);
+            LivekitClient.RoomEvent.TrackSubscribed,
+            (track, publication, participant) => {
+                if (track.kind === "audio") {
+                    const audioElement = track.attach();
+                    audioElement.autoplay = true;
+                    document.body.appendChild(audioElement);
+                }
+            }
+        );
 
         await room.connect(session.url, session.token);
 
@@ -65,8 +61,6 @@ callButton.addEventListener("click", async () => {
         await room.localParticipant.setMicrophoneEnabled(true);
 
         callButton.textContent = "Hang up";
-        const status = document.getElementById("status");
-        status.textContent = `Connected to ${room.name}`;
 
     } catch (error) {
         console.error(error);
@@ -76,7 +70,6 @@ callButton.addEventListener("click", async () => {
             room = null;
         }
 
-        status.textContent = error.message;
     } finally {
         callButton.disabled = false;
     }
